@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "fast-markdown-crawler",
+  "title": "Fast Markdown & llms.txt Crawler for LLM/RAG",
+  "description": "Ultra-fast 256 MB HTTP-first Markdown & llms.txt crawler for AI/LLM RAG by VCorp Labs. Pure O(n) HTML-to-Markdown, sitemap/llms.txt discovery, SHA-256 diffing, RAG chunking, SPA/challenge detection, zero browser bloat, Standby HTTP & MCP.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": true,
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

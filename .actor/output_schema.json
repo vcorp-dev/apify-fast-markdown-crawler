@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Fast Markdown & llms.txt Crawler Output",
+  "description": "Clean Markdown pages, metadata frontmatter, SHA-256 content hashes, optional RAG chunks, and crawl/llms.txt discovery summary.",
+  "properties": {
+    "pages": {
+      "type": "string",
+      "title": "Crawled Markdown Pages Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Crawl & llms.txt Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

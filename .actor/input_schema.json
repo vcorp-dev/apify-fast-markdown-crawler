@@ -1,0 +1,136 @@
+{
+  "title": "Fast Markdown & llms.txt Crawler Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Starting URLs for docs sites, blogs, marketing pages, or single pages. Accepts string URLs or Apify { url } objects. Maximum 500 start URLs per batch run.",
+      "editor": "requestListSources",
+      "maxItems": 500,
+      "prefill": [
+        { "url": "https://vcorp-dev.github.io/" }
+      ]
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl across the run (1–5000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000,
+      "editor": "number"
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "Maximum link hop depth from each start URL (0 = start URLs only, max 10).",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "sameOriginOnly": {
+      "title": "Same Origin Only",
+      "type": "boolean",
+      "description": "Restrict discovered links, sitemaps, and llms.txt URLs to the same origin (scheme + host + port) as the start URLs.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "useSitemap": {
+      "title": "Auto-Discover sitemap.xml",
+      "type": "boolean",
+      "description": "Fetch /sitemap.xml (and child sitemap indexes) to discover documentation and blog pages automatically.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "useLlmsTxt": {
+      "title": "Auto-Discover llms.txt / llms-full.txt",
+      "type": "boolean",
+      "description": "Fetch /llms.txt and probe /llms-full.txt to discover curated LLM-ready pages and documentation links.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeGlobs": {
+      "title": "Include URL Globs",
+      "type": "array",
+      "description": "Optional glob patterns that URLs must match to be crawled (e.g. [\"https://docs.example.com/docs/**\"]). Max 50 patterns.",
+      "editor": "stringList",
+      "maxItems": 50
+    },
+    "excludeGlobs": {
+      "title": "Exclude URL Globs",
+      "type": "array",
+      "description": "Optional glob patterns to skip (e.g. [\"**/changelog/**\", \"**/*.pdf\"]). Max 50 patterns.",
+      "editor": "stringList",
+      "maxItems": 50
+    },
+    "includeRagChunks": {
+      "title": "Generate RAG Chunks",
+      "type": "boolean",
+      "description": "Split extracted Markdown into heading-aware overlapping ragChunks ready for vector DBs and OpenAI/Anthropic RAG pipelines.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "chunkChars": {
+      "title": "RAG Chunk Size (chars)",
+      "type": "integer",
+      "description": "Target maximum characters per RAG chunk (200–16000).",
+      "default": 1500,
+      "minimum": 200,
+      "maximum": 16000,
+      "editor": "number"
+    },
+    "overlapChars": {
+      "title": "RAG Chunk Overlap (chars)",
+      "type": "integer",
+      "description": "Character overlap between adjacent RAG chunks within a section (0–4000, clamped below chunkChars).",
+      "default": 200,
+      "minimum": 0,
+      "maximum": 4000,
+      "editor": "number"
+    },
+    "stateKey": {
+      "title": "Incremental State Key",
+      "type": "string",
+      "description": "Optional record key in the persistent named Key-Value Store (`stateStoreName`, default `fast-markdown-crawler-state`) for cross-run SHA-256 content-hash diffing (new | updated | unchanged). Reserved keys `RUN_SUMMARY` and `INPUT` are rejected.",
+      "editor": "textfield",
+      "maxLength": 128
+    },
+    "stateStoreName": {
+      "title": "Persistent State Store Name",
+      "type": "string",
+      "description": "Optional Apify named Key-Value Store used to persist `stateKey` SHA-256 hashes across batch runs (default `fast-markdown-crawler-state`). Alphanumeric and hyphens only, max 63 chars.",
+      "default": "fast-markdown-crawler-state",
+      "editor": "textfield",
+      "maxLength": 63
+    },
+    "includeFrontmatter": {
+      "title": "Include YAML Frontmatter",
+      "type": "boolean",
+      "description": "Emit a YAML frontmatter string on each crawled page containing title, description, canonical, lang, author, publishedAt, wordCount, and tokenEstimate.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Maximum concurrent HTTP fetches (bounded to max 8 for 256 MB RAM stability).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 8,
+      "editor": "number"
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds (1000–8000).",
+      "default": 8000,
+      "minimum": 1000,
+      "maximum": 8000,
+      "editor": "number"
+    }
+  },
+  "required": ["startUrls"]
+}

@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string" },
+      "finalUrl": { "type": ["string", "null"] },
+      "source": {
+        "type": "string",
+        "enum": ["start_url", "link", "sitemap", "llms_txt", "llms_full_txt"]
+      },
+      "depth": { "type": "integer" },
+      "status": {
+        "type": "string",
+        "enum": ["ok", "challenge_blocked", "spa_empty", "empty", "blocked", "error"]
+      },
+      "diffStatus": {
+        "type": "string",
+        "enum": ["new", "updated", "unchanged"]
+      },
+      "contentHash": { "type": ["string", "null"] },
+      "httpStatus": { "type": ["integer", "null"] },
+      "contentType": { "type": ["string", "null"] },
+      "error": { "type": ["string", "null"] },
+      "metadata": {
+        "type": "object",
+        "properties": {
+          "title": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] },
+          "canonical": { "type": ["string", "null"] },
+          "lang": { "type": ["string", "null"] },
+          "author": { "type": ["string", "null"] },
+          "publishedAt": { "type": ["string", "null"] },
+          "wordCount": { "type": "integer" },
+          "tokenEstimate": { "type": "integer" }
+        }
+      },
+      "frontmatter": { "type": ["string", "null"] },
+      "markdown": { "type": "string" },
+      "linksDiscovered": { "type": "integer" },
+      "ragChunks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": { "type": "integer" },
+            "heading": { "type": ["string", "null"] },
+            "text": { "type": "string" },
+            "charCount": { "type": "integer" },
+            "tokenEstimate": { "type": "integer" },
+            "hash": { "type": "string" }
+          }
+        }
+      },
+      "byteLength": { "type": "integer" },
+      "durationMs": { "type": "integer" },
+      "fetchedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Crawled Markdown Pages Overview",
+      "transformation": {
+        "flatten": ["metadata"],
+        "fields": [
+          "url",
+          "status",
+          "diffStatus",
+          "source",
+          "depth",
+          "httpStatus",
+          "metadata.title",
+          "metadata.wordCount",
+          "metadata.tokenEstimate",
+          "contentHash",
+          "durationMs"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "status": { "label": "Status", "format": "text" },
+          "diffStatus": { "label": "Diff", "format": "text" },
+          "source": { "label": "Source", "format": "text" },
+          "depth": { "label": "Depth", "format": "number" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "metadata.title": { "label": "Title", "format": "text" },
+          "metadata.wordCount": { "label": "Words", "format": "number" },
+          "metadata.tokenEstimate": { "label": "Tokens (est.)", "format": "number" },
+          "contentHash": { "label": "SHA-256", "format": "text" },
+          "durationMs": { "label": "ms", "format": "number" }
+        }
+      }
+    }
+  }
+}

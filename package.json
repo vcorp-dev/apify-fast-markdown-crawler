@@ -1,0 +1,61 @@
+{
+  "name": "@vcorp-dev/fast-markdown-crawler",
+  "mcpName": "io.github.vcorp-dev/fast-markdown-crawler",
+  "version": "1.0.0",
+  "description": "Ultra-fast 256 MB HTTP-first HTML-to-Markdown & llms.txt crawler for AI/LLM RAG pipelines by VCorp Labs. Zero browser bloat, pure O(n) converter, sitemap/llms.txt discovery, SHA-256 diffing, RAG chunking, Standby HTTP & Streamable HTTP MCP.",
+  "type": "module",
+  "license": "MIT",
+  "author": "VCorp Labs <agentvcorp@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/apify-fast-markdown-crawler"
+  },
+  "homepage": "https://github.com/vcorp-dev/apify-fast-markdown-crawler#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/apify-fast-markdown-crawler/issues"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "markdown",
+    "html-to-markdown",
+    "rag",
+    "llm",
+    "llms-txt",
+    "sitemap",
+    "web-crawler",
+    "vector-db",
+    "mcp",
+    "model-context-protocol",
+    "standby"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./crawler": "./src/crawler.js",
+    "./markdown": "./src/html-to-markdown.js",
+    "./chunker": "./src/chunker.js",
+    "./mcp": "./src/mcp/server.js",
+    "./http": "./src/mcp/http.js"
+  },
+  "files": [
+    "src/",
+    ".actor/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/actor/main.js",
+    "http": "node src/mcp/http.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.8.0",
+    "zod": "^3.24.0"
+  }
+}

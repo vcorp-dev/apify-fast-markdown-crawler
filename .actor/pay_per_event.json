@@ -1,0 +1,16 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "actor-start": {
+      "eventTitle": "Actor Start",
+      "eventDescription": "Charged once per batch Actor run.",
+      "eventPriceUsd": 0.002
+    },
+    "page-crawled": {
+      "eventTitle": "Page Crawled",
+      "eventDescription": "Charged only when a non-empty page is successfully fetched and converted to clean Markdown ($0.50 per 1,000 pages). Full llms.txt/llms-full.txt MCP fetches meter 1 event per 16 KB returned. Free on challenge_blocked, spa_empty, empty, blocked, and error outcomes.",
+      "eventPriceUsd": 0.0005
+    }
+  }
+}
